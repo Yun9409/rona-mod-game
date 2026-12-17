@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "id": "rona-mod-game",
+  "name": "게임",
+  "version": "1.0.0",
+  "description": "RPG Maker/웹 게임 플레이어, 실시간 AI 대사·화면 번역, 치트 및 GameNative PC 런처 모듈",
+  "icon": "gamepad",
+  "accent": "#22C55E",
+  "entry": "index.html",
+  "mode": "slot-override",
+  "slot": "game-player",
+  "repo": "Yun9409/rona-mod-game",
+  "minBridgeVersion": "1.2.0",
+  "permissions": ["games", "encoding", "llm", "storage.shared", "ui"]
+}

@@ -44,12 +44,12 @@ interface CheatSnapshot {
 }
 
 const ZIP_CHARSETS = [
-  { value: 'auto', label: 'ZIP 인코딩: 자동 감지' },
-  { value: 'MS932', label: 'ZIP 인코딩: Shift-JIS (일본어)' },
-  { value: 'EUC-KR', label: 'ZIP 인코딩: CP949 (한국어)' },
-  { value: 'GBK', label: 'ZIP 인코딩: GBK (간체)' },
-  { value: 'Big5', label: 'ZIP 인코딩: Big5 (번체)' },
-  { value: 'UTF-8', label: 'ZIP 인코딩: UTF-8' },
+  { value: 'auto', label: '인코딩 자동' },
+  { value: 'MS932', label: 'Shift-JIS · 일본어' },
+  { value: 'EUC-KR', label: 'CP949 · 한국어' },
+  { value: 'GBK', label: 'GBK · 중국어 간체' },
+  { value: 'Big5', label: 'Big5 · 중국어 번체' },
+  { value: 'UTF-8', label: 'UTF-8' },
 ];
 
 const RPG_KEY_SPECS: Record<string, { inputName: string; key: string; code: string; keyCode: number }> = {
@@ -631,8 +631,8 @@ export const App: React.FC = () => {
                 type="number"
                 value={goldDraft}
                 onChange={(e) => setGoldDraft(e.target.value)}
-                placeholder="소지금 (Gold)"
-                className="flex-1 h-9 rounded-xl bg-white/10 border border-white/15 px-3 text-xs"
+                placeholder="소지금"
+                className="flex-1 min-w-0 h-9 rounded-xl bg-white/10 border border-white/15 px-3 text-xs"
               />
               <button
                 type="button"
@@ -746,7 +746,7 @@ export const App: React.FC = () => {
                 [
                   { id: 'shift', label: '대시', tone: 'bg-white/15' },
                   { id: 'cancel', label: '취소/메뉴', tone: 'bg-rose-500/45' },
-                  { id: 'ok', label: '확인 (OK)', tone: 'bg-emerald-500/65 col-span-2 h-12' },
+                  { id: 'ok', label: '확인', tone: 'bg-emerald-500/65 col-span-2 h-12' },
                 ] as const
               ).map((btn) => (
                 <button
@@ -779,7 +779,7 @@ export const App: React.FC = () => {
                 <Gamepad2 className="w-5 h-5 text-emerald-500" />
                 <h1 className="text-lg sm:text-xl font-bold tracking-tight">게임 플레이어</h1>
                 <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
-                  OTA 모듈 v1.0.0
+                  OTA v1.0.1
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300/90">
@@ -797,11 +797,12 @@ export const App: React.FC = () => {
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             <select
               value={zipCharset}
               onChange={(e) => setZipCharset(e.target.value)}
-              className="h-10 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-[#0F1219] px-3 text-xs font-medium"
+              aria-label="ZIP 파일명 인코딩"
+              className="col-span-2 sm:col-span-1 h-10 w-full sm:w-auto min-w-0 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-[#0F1219] px-3 text-xs font-medium"
             >
               {ZIP_CHARSETS.map((o) => (
                 <option key={o.value} value={o.value}>
@@ -814,38 +815,38 @@ export const App: React.FC = () => {
               type="button"
               disabled={Boolean(busyText) || platform !== 'android'}
               onClick={() => void handleImportZip()}
-              className="h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 disabled:opacity-45"
+              className="h-10 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-45"
             >
-              <FileArchive className="w-4 h-4" />
-              <span>ZIP 게임 추가</span>
+              <FileArchive className="w-4 h-4 shrink-0" />
+              <span className="truncate">ZIP 게임 추가</span>
             </button>
 
             <button
               type="button"
               disabled={Boolean(busyText) || platform !== 'android'}
               onClick={() => void handlePickFolder()}
-              className="h-10 px-3.5 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-100/70 dark:bg-white/[0.05] text-xs font-semibold flex items-center gap-1.5 disabled:opacity-45"
+              className="h-10 px-3.5 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-100/70 dark:bg-white/[0.05] text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-45"
             >
-              <FolderOpen className="w-4 h-4 text-emerald-500" />
-              <span>폴더 선택</span>
+              <FolderOpen className="w-4 h-4 shrink-0 text-emerald-500" />
+              <span className="truncate">폴더 선택</span>
             </button>
 
             <button
               type="button"
               disabled={Boolean(busyText) || platform !== 'android'}
               onClick={() => void handleScanDevice()}
-              className="h-10 px-3.5 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-100/70 dark:bg-white/[0.05] text-xs font-semibold flex items-center gap-1.5 disabled:opacity-45"
+              className="h-10 px-3.5 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-100/70 dark:bg-white/[0.05] text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-45"
             >
-              <FolderSearch className="w-4 h-4 text-sky-500" />
-              <span>기기 자동 스캔</span>
+              <FolderSearch className="w-4 h-4 shrink-0 text-sky-500" />
+              <span className="truncate">기기 스캔</span>
             </button>
 
             <button
               type="button"
               onClick={() => setShowPathInput((v) => !v)}
-              className="h-10 px-3.5 rounded-xl border border-slate-200 dark:border-white/12 text-xs font-semibold"
+              className="h-10 px-3.5 rounded-xl border border-slate-200 dark:border-white/12 text-xs font-semibold flex items-center justify-center"
             >
-              경로 직접 입력
+              <span className="truncate">경로 입력</span>
             </button>
           </div>
 
@@ -856,12 +857,12 @@ export const App: React.FC = () => {
                 value={manualPath}
                 onChange={(e) => setManualPath(e.target.value)}
                 placeholder="/storage/emulated/0/Download/KoraPcGames/MyGame"
-                className="flex-1 h-10 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-[#0F1219] px-3 text-xs font-mono"
+                className="flex-1 min-w-0 h-10 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-[#0F1219] px-3 text-xs font-mono"
               />
               <button
                 type="button"
                 onClick={() => void handleRegisterPath()}
-                className="h-10 px-4 rounded-xl bg-emerald-600 text-white text-xs font-semibold"
+                className="h-10 px-4 rounded-xl bg-emerald-600 text-white text-xs font-semibold shrink-0"
               >
                 등록
               </button>
@@ -871,7 +872,7 @@ export const App: React.FC = () => {
           {busyText && (
             <div className="rounded-xl bg-sky-500/10 border border-sky-500/25 px-4 py-2.5 text-xs text-sky-700 dark:text-sky-200 flex items-center gap-2">
               <RefreshCw className="w-4 h-4 animate-spin shrink-0" />
-              <span>{busyText}</span>
+              <span className="min-w-0 flex-1 break-words">{busyText}</span>
             </div>
           )}
 
@@ -883,8 +884,8 @@ export const App: React.FC = () => {
                   : 'bg-emerald-500/10 border-emerald-500/25 text-emerald-800 dark:text-emerald-200'
               }`}
             >
-              <span>{notice.text}</span>
-              <button type="button" onClick={() => setNotice(null)}>
+              <span className="min-w-0 flex-1 break-words">{notice.text}</span>
+              <button type="button" onClick={() => setNotice(null)} className="shrink-0">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -895,8 +896,8 @@ export const App: React.FC = () => {
         {platform === 'android' && (
           <section className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#131620] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
             <div className="space-y-0.5">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold">GameNative PC 런타임 (.exe)</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm font-bold">GameNative PC 런타임</span>
                 <span
                   className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
                     pcRuntime?.installed
@@ -906,7 +907,7 @@ export const App: React.FC = () => {
                 >
                   {pcRuntime?.installed
                     ? `설치됨 ${pcRuntime.versionName || ''}`
-                    : '미설치 (0 MB)'}
+                    : '미설치'}
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -950,19 +951,19 @@ export const App: React.FC = () => {
 
         {/* Filter & Search Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div className="flex items-center gap-1.5">
+          <div className="grid grid-cols-3 sm:flex items-center gap-1.5">
             {(
               [
                 { id: 'all', label: `전체 (${games.length})` },
-                { id: 'web', label: 'RPG Maker · 웹' },
-                { id: 'pc', label: 'Windows PC (.exe)' },
+                { id: 'web', label: 'RPG · 웹' },
+                { id: 'pc', label: 'Windows PC' },
               ] as const
             ).map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setEngineFilter(tab.id)}
-                className={`h-9 px-3.5 rounded-xl text-xs font-semibold transition-colors ${
+                className={`h-9 px-2.5 sm:px-3.5 rounded-xl text-xs font-semibold truncate transition-colors ${
                   engineFilter === tab.id
                     ? 'bg-emerald-600 text-white'
                     : 'bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-white/10 text-slate-600 dark:text-slate-300'
@@ -1169,13 +1170,13 @@ export const App: React.FC = () => {
       {pcLogModal && (
         <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="max-w-lg w-full rounded-2xl bg-white dark:bg-[#141720] border border-slate-200 dark:border-white/12 p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold truncate">{pcLogModal.title} · 실행 로그</h3>
-              <button type="button" onClick={() => setPcLogModal(null)}>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="min-w-0 flex-1 text-sm font-bold truncate">{pcLogModal.title} · 실행 로그</h3>
+              <button type="button" onClick={() => setPcLogModal(null)} className="shrink-0">
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-[11px] font-mono text-slate-500 truncate">{pcLogModal.path}</p>
+            <p className="text-[11px] font-mono text-slate-500 break-all">{pcLogModal.path}</p>
             <pre className="max-h-72 overflow-auto rounded-xl bg-slate-950 text-slate-100 p-3 text-[11px] font-mono whitespace-pre-wrap">
               {pcLogModal.content}
             </pre>

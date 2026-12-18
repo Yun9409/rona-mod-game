@@ -33,6 +33,7 @@ import type {
   RonaLocaleConfig,
   RonaPcRuntimeInfo,
 } from './rona-sdk';
+import moduleManifest from '../manifest.json';
 
 interface CheatSnapshot {
   engine?: string;
@@ -779,11 +780,11 @@ export const App: React.FC = () => {
                 <Gamepad2 className="w-5 h-5 text-emerald-500" />
                 <h1 className="text-lg sm:text-xl font-bold tracking-tight">게임 플레이어</h1>
                 <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
-                  OTA v1.0.1
+                  v{moduleManifest.version}
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300/90">
-                RPG Maker MV/MZ · HTML5 웹 게임 · GameNative Windows PC 게임을 통합 실행·번역합니다
+                RPG Maker MV/MZ · HTML5 웹 게임 · Windows PC 게임을 통합 실행·번역합니다
               </p>
             </div>
 

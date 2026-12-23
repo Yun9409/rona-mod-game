@@ -230,6 +230,57 @@ export const App: React.FC = () => {
     };
   }, [loadAll, muted, speed]);
 
+  const handleExitGameRef = useRef<(() => Promise<void>) | null>(null);
+  const backStateRef = useRef({
+    hasPcLog: false,
+    cheatOpen: false,
+    hasScreenBoxes: false,
+    hasActiveGame: false,
+    hasPcConfig: false,
+    showPathInput: false,
+  });
+  backStateRef.current = {
+    hasPcLog: Boolean(pcLogModal),
+    cheatOpen,
+    hasScreenBoxes: screenBoxes.length > 0,
+    hasActiveGame: Boolean(activeGame),
+    hasPcConfig: Boolean(pcConfigOpenId),
+    showPathInput,
+  };
+
+  useEffect(() => {
+    const reg = window.rona?.navigation?.registerBackHandler;
+    if (!reg) return;
+    return reg(() => {
+      const s = backStateRef.current;
+      if (s.hasPcLog) {
+        setPcLogModal(null);
+        return true;
+      }
+      if (s.cheatOpen) {
+        setCheatOpen(false);
+        return true;
+      }
+      if (s.hasScreenBoxes) {
+        setScreenBoxes([]);
+        return true;
+      }
+      if (s.hasActiveGame) {
+        void handleExitGameRef.current?.();
+        return true;
+      }
+      if (s.hasPcConfig) {
+        setPcConfigOpenId(null);
+        return true;
+      }
+      if (s.showPathInput) {
+        setShowPathInput(false);
+        return true;
+      }
+      return false;
+    });
+  }, []);
+
   // Make body transparent while active game stage is running behind the HUD
   useEffect(() => {
     document.documentElement.style.background = activeGame ? 'transparent' : '';
@@ -380,6 +431,7 @@ export const App: React.FC = () => {
     setScreenBoxes([]);
     setSubtitle(null);
   };
+  handleExitGameRef.current = handleExitGame;
 
   const handleToggleDirectTouch = async () => {
     const next = !directTouch;
@@ -929,12 +981,12 @@ export const App: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="grid grid-cols-2 sm:flex items-center gap-2 shrink-0 w-full sm:w-auto">
               {!pcRuntime?.installed ? (
                 <button
                   type="button"
                   onClick={() => void window.rona?.games.installPcRuntime().then(() => loadAll())}
-                  className="kora-btn-primary h-9 px-3.5 rounded-xl text-xs font-semibold flex items-center gap-1.5"
+                  className="kora-btn-primary col-span-2 sm:col-span-1 h-9 px-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
                   <span>GameNative 설치</span>
@@ -944,18 +996,18 @@ export const App: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void window.rona?.games.startPcImeOverlay()}
-                    className="kora-btn-glass h-9 px-3 rounded-xl text-xs font-medium flex items-center gap-1.5"
+                    className="kora-btn-glass h-9 px-3 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5"
                   >
-                    <Keyboard className="w-3.5 h-3.5 text-[var(--kora-accent-text)]" strokeWidth={1.75} />
-                    <span>한글 IME · 치트 오버레이</span>
+                    <Keyboard className="w-3.5 h-3.5 text-[var(--kora-accent-text)] shrink-0" strokeWidth={1.75} />
+                    <span className="truncate">한글 IME · 치트</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => void window.rona?.games.openPcRuntimeApp({ startOverlay: true })}
-                    className="kora-btn-primary h-9 px-3.5 rounded-xl text-xs font-semibold flex items-center gap-1.5"
+                    className="kora-btn-primary h-9 px-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
-                    <span>GameNative 열기</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                    <span className="truncate">GameNative 열기</span>
                   </button>
                 </>
               )}

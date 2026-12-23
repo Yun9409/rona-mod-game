@@ -136,6 +136,19 @@ export interface RonaImageProgress {
   accelerator?: string;
   fallbackReason?: string;
   timingSummary?: string;
+  batchIndex?: number;
+  batchTotal?: number;
+  completedImage?: {
+    dataUrl: string;
+    seed: number;
+    model: string;
+    backend: string;
+    elapsedMs: number;
+    galleryItemId?: string;
+    timingSummary?: string;
+    batchIndex: number;
+    batchTotal: number;
+  };
 }
 
 export interface RonaSdLogsSnapshot {
@@ -208,6 +221,7 @@ export interface RonaImageGenerateRequest {
   loras?: RonaLoraInput[];
   initImageDataUrl?: string;
   denoisingStrength?: number;
+  batchCount?: number;
   saveToGallery?: boolean;
   signal?: AbortSignal;
   onProgress?: (progress: RonaImageProgress) => void;
@@ -221,6 +235,9 @@ export interface RonaImageGenerateResponse {
   galleryItemId?: string;
   timingSummary?: string;
   elapsedMs?: number;
+  batchCompleted?: number;
+  batchTotal?: number;
+  cancelled?: boolean;
 }
 
 export type RonaServerModelCategory =
@@ -401,6 +418,9 @@ export interface RonaBridgeImageGenerationSnapshot {
   modelName: string;
   startedAt: number;
   finishedAt: number | null;
+  batchIndex?: number;
+  batchTotal?: number;
+  batchCompleted?: number;
   progress: Record<string, unknown> | null;
   result: {
     dataUrl: string;
@@ -438,16 +458,64 @@ export type RonaSubtitleTranslationEngine =
   | 'remote_api'
   | 'aicore';
 
+export type RonaMediaAttachmentKind = 'image' | 'text' | 'pdf' | 'archive' | 'other';
+
 export interface RonaMediaStandaloneSubtitleEntry {
   relPath: string;
+  folderPath?: string;
+  diskFolderPath?: string;
   fileName: string;
   ext: string;
   sizeBytes: number;
 }
 
+export interface RonaMediaAttachmentEntry {
+  relPath: string;
+  folderPath?: string;
+  diskFolderPath?: string;
+  fileName: string;
+  ext: string;
+  kind: RonaMediaAttachmentKind;
+  mimeType: string;
+  sizeBytes: number;
+}
+
+export interface RonaMediaTextFileResult {
+  text: string;
+  charset: string;
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  truncated: boolean;
+}
+
+export interface RonaMediaPdfInfoResult {
+  pageCount: number;
+  fileName: string;
+  sizeBytes: number;
+}
+
+export interface RonaMediaPdfPageResult {
+  pageIndex: number;
+  pageCount: number;
+  width: number;
+  height: number;
+  dataUrl: string;
+}
+
+export interface RonaMediaExtractNestedZipResult {
+  ok: boolean;
+  item: RonaMediaVaultItem;
+  extractedCount: number;
+  extractedFolderRelPath: string;
+  recoveredCharset: string;
+}
+
 export interface RonaMediaTrackEntry {
   index: number;
   relPath: string;
+  folderPath?: string;
+  diskFolderPath?: string;
   fileName: string;
   mediaKind: RonaMediaKind;
   mimeType: string;
@@ -456,6 +524,8 @@ export interface RonaMediaTrackEntry {
   width: number;
   height: number;
   hasKoSrt: boolean;
+  subtitleIsKorean?: boolean;
+  hasTranslatableSubtitle?: boolean;
   koSrtPath?: string;
   hasExternalSubtitle?: boolean;
   matchedSubtitlePath?: string;
@@ -479,17 +549,52 @@ export interface RonaMediaVaultItem {
   standaloneSubtitleCount?: number;
   hasExternalSubtitle?: boolean;
   standaloneSubtitles?: RonaMediaStandaloneSubtitleEntry[];
+  attachmentCount?: number;
+  imageCount?: number;
+  documentCount?: number;
+  archiveCount?: number;
+  otherFileCount?: number;
+  attachments?: RonaMediaAttachmentEntry[];
   totalSizeBytes: number;
   durationSec: number;
   width: number;
   height: number;
   thumbDataUrl?: string;
   hasKoSrt: boolean;
+  hasSubfolders?: boolean;
+  subfolderCount?: number;
+  translatableTrackCount?: number;
+  koSubtitleTrackCount?: number;
+  commonWrapperFolder?: string;
   resumeTrackIndex?: number;
   resumePositionMs?: number;
   addedAt: number;
   lastPlayedAt?: number;
   tracks: RonaMediaTrackEntry[];
+}
+
+export interface RonaMediaSubtitleBatchStatus {
+  ok?: boolean;
+  started?: boolean;
+  message?: string;
+  active: boolean;
+  cancelled: boolean;
+  done: boolean;
+  error: string;
+  itemId: string;
+  folderPrefix: string;
+  phase: string;
+  engine: string;
+  currentFileName: string;
+  currentRelPath: string;
+  totalTracks: number;
+  completedTracks: number;
+  failedTracks: number;
+  skippedAlreadyKorean: number;
+  skippedNoSubtitle: number;
+  currentTrackDoneCues: number;
+  currentTrackTotalCues: number;
+  percent: number;
 }
 
 export interface RonaMediaImportZipResult {
@@ -1059,6 +1164,35 @@ export interface RonaSdk {
       itemId: string;
       trackIndex?: number;
     }) => Promise<{ ok: boolean; deletedCount: number }>;
+    startSubtitleBatchTranslate?: (opts: {
+      itemId: string;
+      folderPrefix?: string;
+      forceRetranslate?: boolean;
+    }) => Promise<RonaMediaSubtitleBatchStatus>;
+    getSubtitleBatchStatus?: () => Promise<RonaMediaSubtitleBatchStatus>;
+    cancelSubtitleBatchTranslate?: () => Promise<RonaMediaSubtitleBatchStatus>;
+    readTextFile?: (opts: {
+      itemId: string;
+      relPath: string;
+      charset?: string;
+      maxBytes?: number;
+    }) => Promise<RonaMediaTextFileResult>;
+    getPdfInfo?: (opts: {
+      itemId: string;
+      relPath: string;
+    }) => Promise<RonaMediaPdfInfoResult>;
+    renderPdfPage?: (opts: {
+      itemId: string;
+      relPath: string;
+      pageIndex: number;
+      maxWidth?: number;
+    }) => Promise<RonaMediaPdfPageResult>;
+    extractNestedZip?: (opts: {
+      itemId: string;
+      relPath: string;
+      charset?: string;
+      deleteAfterExtract?: boolean;
+    }) => Promise<RonaMediaExtractNestedZipResult>;
     searchScenes?: (opts: {
       itemId?: string;
       trackIndex?: number;
@@ -1106,6 +1240,11 @@ export interface RonaSdk {
     navigate: (target: RonaNavigationTarget) => Promise<void>;
     openMiniApp: (extensionId: string, launchPayload?: unknown) => Promise<boolean>;
     useBuiltinFallback: () => Promise<void>;
+  };
+  navigation?: {
+    registerBackHandler: (
+      handler: () => boolean | void | Promise<boolean | void>
+    ) => () => void;
   };
   bus: {
     emit: (topic: string, payload?: unknown) => Promise<void>;

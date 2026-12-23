@@ -770,30 +770,43 @@ export const App: React.FC = () => {
 
   // ==================== Library & PC Launcher View ====================
   return (
-    <div className="min-h-full bg-slate-50 dark:bg-[#0B0C0F] text-slate-900 dark:text-slate-100 overflow-y-auto">
+    <div className="min-h-full bg-[var(--kora-bg)] text-[var(--kora-text)] overflow-y-auto">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5">
         {/* Header & Import Actions */}
-        <section className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#131620] p-5 space-y-4 shadow-sm">
+        <section className="kora-surface rounded-[22px] p-4 sm:p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 flex-wrap">
-                <Gamepad2 className="w-5 h-5 text-emerald-500" />
-                <h1 className="text-lg sm:text-xl font-bold tracking-tight">게임 플레이어</h1>
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
-                  v{moduleManifest.version}
-                </span>
+            <div className="flex items-start gap-3 min-w-0">
+              <div
+                className="w-11 h-11 rounded-[14px] flex items-center justify-center shrink-0"
+                style={{
+                  backgroundColor: 'color-mix(in srgb, #188038 13%, transparent)',
+                  border: '1px solid color-mix(in srgb, #188038 24%, transparent)',
+                  color: '#188038',
+                }}
+              >
+                <Gamepad2 className="w-5 h-5" strokeWidth={1.75} />
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300/90">
-                RPG Maker MV/MZ · HTML5 웹 게임 · Windows PC 게임을 통합 실행·번역합니다
-              </p>
+              <div className="space-y-1 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h1 className="text-base sm:text-lg font-semibold tracking-tight text-[var(--kora-text)]">
+                    게임 플레이어
+                  </h1>
+                  <span className="px-2 py-0.5 rounded-lg text-[11px] font-mono font-medium tabular-nums bg-[var(--kora-accent-soft)] text-[var(--kora-accent-text)]">
+                    v{moduleManifest.version}
+                  </span>
+                </div>
+                <p className="text-xs text-[var(--kora-text-secondary)]">
+                  RPG Maker MV/MZ · HTML5 웹 게임 · Windows PC 게임을 실행하고 번역합니다
+                </p>
+              </div>
             </div>
 
             <button
               type="button"
               onClick={() => void window.rona?.ui.navigate('locale')}
-              className="h-10 px-3.5 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-100/70 dark:bg-white/[0.05] text-xs font-semibold flex items-center justify-center gap-1.5 self-start sm:self-auto"
+              className="kora-btn-glass h-9 px-3.5 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 self-start sm:self-auto"
             >
-              <Languages className="w-4 h-4 text-orange-500" />
+              <Languages className="w-4 h-4 text-[var(--kora-accent-text)]" strokeWidth={1.75} />
               <span>언어 복구</span>
             </button>
           </div>
@@ -803,7 +816,7 @@ export const App: React.FC = () => {
               value={zipCharset}
               onChange={(e) => setZipCharset(e.target.value)}
               aria-label="ZIP 파일명 인코딩"
-              className="col-span-2 sm:col-span-1 h-10 w-full sm:w-auto min-w-0 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-[#0F1219] px-3 text-xs font-medium"
+              className="kora-input col-span-2 sm:col-span-1 h-10 w-full sm:w-auto min-w-0 rounded-xl px-3 text-xs font-medium"
             >
               {ZIP_CHARSETS.map((o) => (
                 <option key={o.value} value={o.value}>
@@ -816,9 +829,9 @@ export const App: React.FC = () => {
               type="button"
               disabled={Boolean(busyText) || platform !== 'android'}
               onClick={() => void handleImportZip()}
-              className="h-10 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-45"
+              className="kora-btn-primary h-10 px-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-45"
             >
-              <FileArchive className="w-4 h-4 shrink-0" />
+              <FileArchive className="w-4 h-4 shrink-0" strokeWidth={1.75} />
               <span className="truncate">ZIP 게임 추가</span>
             </button>
 
@@ -826,9 +839,9 @@ export const App: React.FC = () => {
               type="button"
               disabled={Boolean(busyText) || platform !== 'android'}
               onClick={() => void handlePickFolder()}
-              className="h-10 px-3.5 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-100/70 dark:bg-white/[0.05] text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-45"
+              className="kora-btn-glass h-10 px-3.5 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 disabled:opacity-45"
             >
-              <FolderOpen className="w-4 h-4 shrink-0 text-emerald-500" />
+              <FolderOpen className="w-4 h-4 shrink-0 text-[var(--kora-accent-text)]" strokeWidth={1.75} />
               <span className="truncate">폴더 선택</span>
             </button>
 
@@ -836,16 +849,16 @@ export const App: React.FC = () => {
               type="button"
               disabled={Boolean(busyText) || platform !== 'android'}
               onClick={() => void handleScanDevice()}
-              className="h-10 px-3.5 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-100/70 dark:bg-white/[0.05] text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-45"
+              className="kora-btn-glass h-10 px-3.5 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 disabled:opacity-45"
             >
-              <FolderSearch className="w-4 h-4 shrink-0 text-sky-500" />
+              <FolderSearch className="w-4 h-4 shrink-0 text-[var(--kora-accent-text)]" strokeWidth={1.75} />
               <span className="truncate">기기 스캔</span>
             </button>
 
             <button
               type="button"
               onClick={() => setShowPathInput((v) => !v)}
-              className="h-10 px-3.5 rounded-xl border border-slate-200 dark:border-white/12 text-xs font-semibold flex items-center justify-center"
+              className="kora-btn-glass h-10 px-3.5 rounded-xl text-xs font-medium flex items-center justify-center"
             >
               <span className="truncate">경로 입력</span>
             </button>
@@ -858,12 +871,12 @@ export const App: React.FC = () => {
                 value={manualPath}
                 onChange={(e) => setManualPath(e.target.value)}
                 placeholder="/storage/emulated/0/Download/KoraPcGames/MyGame"
-                className="flex-1 min-w-0 h-10 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-[#0F1219] px-3 text-xs font-mono"
+                className="kora-input flex-1 min-w-0 h-10 rounded-xl px-3 text-xs font-mono"
               />
               <button
                 type="button"
                 onClick={() => void handleRegisterPath()}
-                className="h-10 px-4 rounded-xl bg-emerald-600 text-white text-xs font-semibold shrink-0"
+                className="kora-btn-primary h-10 px-4 rounded-xl text-xs font-semibold shrink-0"
               >
                 등록
               </button>
@@ -871,8 +884,8 @@ export const App: React.FC = () => {
           )}
 
           {busyText && (
-            <div className="rounded-xl bg-sky-500/10 border border-sky-500/25 px-4 py-2.5 text-xs text-sky-700 dark:text-sky-200 flex items-center gap-2">
-              <RefreshCw className="w-4 h-4 animate-spin shrink-0" />
+            <div className="rounded-xl bg-[var(--kora-accent-soft)] border border-[var(--kora-border-strong)] px-4 py-2.5 text-xs text-[var(--kora-accent-text)] flex items-center gap-2">
+              <RefreshCw className="w-4 h-4 animate-spin shrink-0" strokeWidth={1.75} />
               <span className="min-w-0 flex-1 break-words">{busyText}</span>
             </div>
           )}
@@ -887,7 +900,7 @@ export const App: React.FC = () => {
             >
               <span className="min-w-0 flex-1 break-words">{notice.text}</span>
               <button type="button" onClick={() => setNotice(null)} className="shrink-0">
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" strokeWidth={1.75} />
               </button>
             </div>
           )}
@@ -895,15 +908,15 @@ export const App: React.FC = () => {
 
         {/* GameNative PC Runtime & Korean IME Bridge Bar */}
         {platform === 'android' && (
-          <section className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#131620] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+          <section className="kora-surface rounded-[22px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-bold">GameNative PC 런타임</span>
+                <span className="text-sm font-semibold text-[var(--kora-text)]">GameNative PC 런타임</span>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
+                  className={`px-2 py-0.5 rounded-lg text-[11px] font-medium tabular-nums ${
                     pcRuntime?.installed
-                      ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'
-                      : 'bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300'
+                      ? 'bg-emerald-500/14 text-emerald-700 dark:text-emerald-300'
+                      : 'bg-[var(--kora-surface-2)] text-[var(--kora-text-muted)]'
                   }`}
                 >
                   {pcRuntime?.installed
@@ -911,7 +924,7 @@ export const App: React.FC = () => {
                     : '미설치'}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[var(--kora-text-muted)]">
                 Windows .exe 실행 · 한글 IME 오버레이 및 메모리 치트 브릿지 연동
               </p>
             </div>
@@ -921,9 +934,9 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void window.rona?.games.installPcRuntime().then(() => loadAll())}
-                  className="h-9 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold flex items-center gap-1.5"
+                  className="kora-btn-primary h-9 px-3.5 rounded-xl text-xs font-semibold flex items-center gap-1.5"
                 >
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
                   <span>GameNative 설치</span>
                 </button>
               ) : (
@@ -931,17 +944,17 @@ export const App: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void window.rona?.games.startPcImeOverlay()}
-                    className="h-9 px-3 rounded-xl border border-slate-200 dark:border-white/12 text-xs font-semibold flex items-center gap-1.5"
+                    className="kora-btn-glass h-9 px-3 rounded-xl text-xs font-medium flex items-center gap-1.5"
                   >
-                    <Keyboard className="w-3.5 h-3.5 text-sky-500" />
+                    <Keyboard className="w-3.5 h-3.5 text-[var(--kora-accent-text)]" strokeWidth={1.75} />
                     <span>한글 IME · 치트 오버레이</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => void window.rona?.games.openPcRuntimeApp({ startOverlay: true })}
-                    className="h-9 px-3.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold flex items-center gap-1.5"
+                    className="kora-btn-primary h-9 px-3.5 rounded-xl text-xs font-semibold flex items-center gap-1.5"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
                     <span>GameNative 열기</span>
                   </button>
                 </>
@@ -952,48 +965,56 @@ export const App: React.FC = () => {
 
         {/* Filter & Search Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div className="grid grid-cols-3 sm:flex items-center gap-1.5">
+          <div className="kora-segmented-track grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-xl">
             {(
               [
-                { id: 'all', label: `전체 (${games.length})` },
+                { id: 'all', label: '전체', count: games.length },
                 { id: 'web', label: 'RPG · 웹' },
                 { id: 'pc', label: 'Windows PC' },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setEngineFilter(tab.id)}
-                className={`h-9 px-2.5 sm:px-3.5 rounded-xl text-xs font-semibold truncate transition-colors ${
-                  engineFilter === tab.id
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-white/10 text-slate-600 dark:text-slate-300'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+              ] as ReadonlyArray<{ id: 'all' | 'web' | 'pc'; label: string; count?: number }>
+            ).map((tab) => {
+              const active = engineFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setEngineFilter(tab.id)}
+                  className={`h-8 px-3 rounded-[8px] text-xs truncate inline-flex items-center justify-center gap-1.5 transition-colors ${
+                    active
+                      ? 'kora-segmented-thumb text-[var(--kora-text)] font-semibold'
+                      : 'text-[var(--kora-text-secondary)] hover:text-[var(--kora-text)] font-medium'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  {typeof tab.count === 'number' && (
+                    <span className="font-mono text-[10px] tabular-nums opacity-75">
+                      {tab.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
 
           <div className="relative sm:w-64">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[var(--kora-text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.75} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="게임 이름 검색..."
-              className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#131620] text-xs"
+              placeholder="게임 검색"
+              className="kora-input w-full h-9 pl-9 pr-3 rounded-xl text-xs"
             />
           </div>
         </div>
 
         {/* Game Cards Grid */}
         {filteredGames.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/15 p-10 text-center space-y-2">
-            <Gamepad2 className="w-8 h-8 text-slate-400 mx-auto" />
-            <p className="text-sm font-semibold">등록된 게임이 없습니다</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              상단 [ZIP 게임 추가], [폴더 선택], 또는 [기기 자동 스캔]으로 게임을 불러오세요.
+          <div className="kora-surface rounded-[22px] border-dashed p-10 text-center space-y-2">
+            <Gamepad2 className="w-7 h-7 text-[var(--kora-text-muted)] mx-auto" strokeWidth={1.75} />
+            <p className="text-sm font-semibold text-[var(--kora-text)]">등록된 게임이 없습니다</p>
+            <p className="text-xs text-[var(--kora-text-muted)]">
+              상단 ZIP 게임 추가, 폴더 선택, 또는 기기 스캔으로 게임을 불러오세요.
             </p>
           </div>
         ) : (
@@ -1004,26 +1025,26 @@ export const App: React.FC = () => {
               return (
                 <article
                   key={game.id}
-                  className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#131620] overflow-hidden flex flex-col justify-between shadow-sm"
+                  className="kora-surface rounded-[22px] overflow-hidden flex flex-col justify-between hover:border-[var(--kora-border-strong)]"
                 >
                   <button
                     type="button"
                     onClick={() => void handleLaunchGame(game)}
-                    className="relative aspect-video w-full bg-slate-900 overflow-hidden text-left group"
+                    className="relative aspect-video w-full bg-[var(--kora-surface-2)] overflow-hidden text-left group"
                   >
                     {game.coverDataUrl ? (
                       <img
                         src={game.coverDataUrl}
                         alt={game.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover transition-opacity duration-150 group-hover:opacity-95"
                       />
                     ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-slate-900 via-emerald-950/80 to-slate-950 flex flex-col items-center justify-center gap-1.5 text-emerald-400/80">
-                        <Gamepad2 className="w-9 h-9" />
-                        <span className="text-xs font-semibold">{formatEngineLabel(game.engine)}</span>
+                      <div className="w-full h-full bg-[#12161F] flex flex-col items-center justify-center gap-1.5 text-[var(--kora-text-muted)]">
+                        <Gamepad2 className="w-8 h-8" strokeWidth={1.5} />
+                        <span className="text-xs font-medium">{formatEngineLabel(game.engine)}</span>
                       </div>
                     )}
-                    <div className="absolute bottom-3 right-3 w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shadow-lg">
+                    <div className="kora-btn-primary absolute bottom-3 right-3 w-10 h-10 rounded-xl flex items-center justify-center">
                       <Play className="w-4 h-4 fill-current ml-0.5" />
                     </div>
                   </button>
@@ -1032,8 +1053,8 @@ export const App: React.FC = () => {
                     <div className="space-y-2">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <h3 className="text-sm font-bold truncate">{game.title}</h3>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          <h3 className="text-sm font-semibold text-[var(--kora-text)] truncate">{game.title}</h3>
+                          <p className="text-xs text-[var(--kora-text-muted)]">
                             {formatEngineLabel(game.engine)}
                           </p>
                         </div>
@@ -1042,10 +1063,10 @@ export const App: React.FC = () => {
                           onClick={() =>
                             void window.rona?.games.remove(game.id).then(() => loadAll())
                           }
-                          className="h-8 w-8 rounded-lg text-slate-400 hover:text-rose-500 flex items-center justify-center shrink-0"
+                          className="h-8 w-8 rounded-lg text-[var(--kora-text-muted)] hover:text-rose-500 flex items-center justify-center shrink-0"
                           title="게임 목록에서 제거"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 className="w-4 h-4" strokeWidth={1.75} />
                         </button>
                       </div>
 
@@ -1063,7 +1084,7 @@ export const App: React.FC = () => {
                             setLocaleConfig(nextCfg);
                             void window.rona?.encoding.saveConfig(nextCfg);
                           }}
-                          className="w-full h-9 rounded-xl border border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-[#0F1219] px-2.5 text-[11px]"
+                          className="kora-input w-full h-9 rounded-xl px-2.5 text-xs"
                         >
                           <option value="">로케일: 기본 프로필 따름</option>
                           <option value="off">로케일: 이 게임만 끄기</option>
@@ -1083,11 +1104,11 @@ export const App: React.FC = () => {
                               onClick={() =>
                                 setPcConfigOpenId((prev) => (prev === game.id ? null : game.id))
                               }
-                              className="flex-1 h-8 px-2.5 rounded-xl border border-slate-200 dark:border-white/12 text-[11px] font-semibold flex items-center justify-center gap-1"
+                              className="kora-btn-glass flex-1 h-8 px-2.5 rounded-xl text-[11px] font-medium flex items-center justify-center gap-1"
                             >
-                              <Wrench className="w-3.5 h-3.5" />
+                              <Wrench className="w-3.5 h-3.5" strokeWidth={1.75} />
                               <span>
-                                실행 설정 ({game.pcLaunchMode === 'direct_exe' ? '직접 .exe' : '래퍼'})
+                                실행 설정 · {game.pcLaunchMode === 'direct_exe' ? '직접 .exe' : '래퍼'}
                               </span>
                             </button>
                             <button
@@ -1106,15 +1127,15 @@ export const App: React.FC = () => {
                                     })
                                   )
                               }
-                              className="h-8 px-2.5 rounded-xl border border-slate-200 dark:border-white/12 text-[11px] font-semibold flex items-center gap-1"
+                              className="kora-btn-glass h-8 px-2.5 rounded-xl text-[11px] font-medium flex items-center gap-1"
                             >
-                              <FileText className="w-3.5 h-3.5" />
+                              <FileText className="w-3.5 h-3.5" strokeWidth={1.75} />
                               <span>로그</span>
                             </button>
                           </div>
 
                           {pcConfigOpenId === game.id && (
-                            <div className="rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 p-2.5 space-y-2 text-[11px]">
+                            <div className="kora-glass-tile rounded-xl p-2.5 space-y-2 text-[11px]">
                               <div className="grid grid-cols-2 gap-1.5">
                                 {(['wrapper', 'direct_exe'] as const).map((mode) => (
                                   <button
@@ -1125,10 +1146,10 @@ export const App: React.FC = () => {
                                         .updatePcGameConfig({ gameId: game.id, launchMode: mode })
                                         .then(() => loadAll())
                                     }
-                                    className={`h-8 rounded-lg border font-semibold ${
+                                    className={`h-8 rounded-lg border font-medium ${
                                       (game.pcLaunchMode || 'wrapper') === mode
-                                        ? 'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-200'
-                                        : 'border-slate-200 dark:border-white/10'
+                                        ? 'border-[var(--kora-accent)] bg-[var(--kora-accent-soft)] text-[var(--kora-accent-text)] font-semibold'
+                                        : 'border-[var(--kora-border)] text-[var(--kora-text-secondary)]'
                                     }`}
                                   >
                                     {mode === 'wrapper' ? 'kora_launch.bat' : '.exe 직접 실행'}
@@ -1146,7 +1167,7 @@ export const App: React.FC = () => {
                                       })
                                       .then(() => loadAll())
                                   }
-                                  className="w-full h-8 rounded-lg border border-slate-200 dark:border-white/12 bg-white dark:bg-[#0F1219] px-2 text-[11px]"
+                                  className="kora-input w-full h-8 rounded-lg px-2 text-[11px]"
                                 >
                                   {game.pcExeCandidates.map((cand) => (
                                     <option key={cand} value={cand}>
@@ -1169,16 +1190,22 @@ export const App: React.FC = () => {
       </div>
 
       {pcLogModal && (
-        <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="max-w-lg w-full rounded-2xl bg-white dark:bg-[#141720] border border-slate-200 dark:border-white/12 p-4 space-y-3">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div className="w-full sm:max-w-lg rounded-t-[24px] sm:rounded-[24px] bg-[var(--kora-surface-modal)] border border-[var(--kora-border-strong)] p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="min-w-0 flex-1 text-sm font-bold truncate">{pcLogModal.title} · 실행 로그</h3>
-              <button type="button" onClick={() => setPcLogModal(null)} className="shrink-0">
-                <X className="w-4 h-4" />
+              <h3 className="min-w-0 flex-1 text-sm font-semibold text-[var(--kora-text)] truncate">
+                {pcLogModal.title} · 실행 로그
+              </h3>
+              <button
+                type="button"
+                onClick={() => setPcLogModal(null)}
+                className="kora-btn-glass h-8 w-8 rounded-xl flex items-center justify-center shrink-0"
+              >
+                <X className="w-4 h-4" strokeWidth={1.75} />
               </button>
             </div>
-            <p className="text-[11px] font-mono text-slate-500 break-all">{pcLogModal.path}</p>
-            <pre className="max-h-72 overflow-auto rounded-xl bg-slate-950 text-slate-100 p-3 text-[11px] font-mono whitespace-pre-wrap">
+            <p className="text-[11px] font-mono text-[var(--kora-text-muted)] break-all">{pcLogModal.path}</p>
+            <pre className="max-h-72 overflow-auto rounded-xl bg-[#0B0D14] text-slate-100 p-3 text-[11px] font-mono whitespace-pre-wrap">
               {pcLogModal.content}
             </pre>
           </div>

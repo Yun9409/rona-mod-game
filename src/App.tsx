@@ -863,12 +863,12 @@ export const App: React.FC = () => {
             </button>
           </div>
 
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+          <div className="space-y-2">
             <select
               value={zipCharset}
               onChange={(e) => setZipCharset(e.target.value)}
               aria-label="ZIP 파일명 인코딩"
-              className="kora-input col-span-2 sm:col-span-1 h-10 w-full sm:w-auto min-w-0 rounded-xl px-3 text-xs font-medium"
+              className="kora-input h-10 w-full min-w-0 rounded-xl px-3 text-xs font-medium"
             >
               {ZIP_CHARSETS.map((o) => (
                 <option key={o.value} value={o.value}>
@@ -877,43 +877,45 @@ export const App: React.FC = () => {
               ))}
             </select>
 
-            <button
-              type="button"
-              disabled={Boolean(busyText) || platform !== 'android'}
-              onClick={() => void handleImportZip()}
-              className="kora-btn-primary h-10 px-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-45"
-            >
-              <FileArchive className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-              <span className="truncate">ZIP 게임 추가</span>
-            </button>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button
+                type="button"
+                disabled={Boolean(busyText) || platform !== 'android'}
+                onClick={() => void handleImportZip()}
+                className="kora-btn-primary h-10 w-full px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 disabled:opacity-45"
+              >
+                <FileArchive className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                <span className="truncate">ZIP 게임 추가</span>
+              </button>
 
-            <button
-              type="button"
-              disabled={Boolean(busyText) || platform !== 'android'}
-              onClick={() => void handlePickFolder()}
-              className="kora-btn-glass h-10 px-3.5 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 disabled:opacity-45"
-            >
-              <FolderOpen className="w-4 h-4 shrink-0 text-[var(--kora-accent-text)]" strokeWidth={1.75} />
-              <span className="truncate">폴더 선택</span>
-            </button>
+              <button
+                type="button"
+                disabled={Boolean(busyText) || platform !== 'android'}
+                onClick={() => void handlePickFolder()}
+                className="kora-btn-glass h-10 w-full px-3 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 disabled:opacity-45"
+              >
+                <FolderOpen className="w-4 h-4 shrink-0 text-[var(--kora-accent-text)]" strokeWidth={1.75} />
+                <span className="truncate">폴더 선택</span>
+              </button>
 
-            <button
-              type="button"
-              disabled={Boolean(busyText) || platform !== 'android'}
-              onClick={() => void handleScanDevice()}
-              className="kora-btn-glass h-10 px-3.5 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 disabled:opacity-45"
-            >
-              <FolderSearch className="w-4 h-4 shrink-0 text-[var(--kora-accent-text)]" strokeWidth={1.75} />
-              <span className="truncate">기기 스캔</span>
-            </button>
+              <button
+                type="button"
+                disabled={Boolean(busyText) || platform !== 'android'}
+                onClick={() => void handleScanDevice()}
+                className="kora-btn-glass h-10 w-full px-3 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 disabled:opacity-45"
+              >
+                <FolderSearch className="w-4 h-4 shrink-0 text-[var(--kora-accent-text)]" strokeWidth={1.75} />
+                <span className="truncate">기기 스캔</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setShowPathInput((v) => !v)}
-              className="kora-btn-glass h-10 px-3.5 rounded-xl text-xs font-medium flex items-center justify-center"
-            >
-              <span className="truncate">경로 입력</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setShowPathInput((v) => !v)}
+                className="kora-btn-glass h-10 w-full px-3 rounded-xl text-xs font-medium flex items-center justify-center whitespace-nowrap min-w-0"
+              >
+                <span className="truncate">경로 입력</span>
+              </button>
+            </div>
           </div>
 
           {showPathInput && (
@@ -981,14 +983,14 @@ export const App: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:flex items-center gap-2 shrink-0 w-full sm:w-auto">
+            <div className={`grid ${pcRuntime?.installed ? 'grid-cols-2' : 'grid-cols-1'} sm:flex items-center gap-2 shrink-0 w-full sm:w-auto`}>
               {!pcRuntime?.installed ? (
                 <button
                   type="button"
                   onClick={() => void window.rona?.games.installPcRuntime().then(() => loadAll())}
-                  className="kora-btn-primary col-span-2 sm:col-span-1 h-9 px-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5"
+                  className="kora-btn-primary h-9 w-full sm:w-auto px-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5"
                 >
-                  <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <Download className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
                   <span>GameNative 설치</span>
                 </button>
               ) : (
@@ -996,7 +998,7 @@ export const App: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void window.rona?.games.startPcImeOverlay()}
-                    className="kora-btn-glass h-9 px-3 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5"
+                    className="kora-btn-glass h-9 w-full px-3 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0"
                   >
                     <Keyboard className="w-3.5 h-3.5 text-[var(--kora-accent-text)] shrink-0" strokeWidth={1.75} />
                     <span className="truncate">한글 IME · 치트</span>
@@ -1004,7 +1006,7 @@ export const App: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void window.rona?.games.openPcRuntimeApp({ startOverlay: true })}
-                    className="kora-btn-primary h-9 px-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5"
+                    className="kora-btn-primary h-9 w-full px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0"
                   >
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
                     <span className="truncate">GameNative 열기</span>

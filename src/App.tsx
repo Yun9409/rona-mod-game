@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
   ChevronDown,
@@ -514,6 +515,18 @@ export const App: React.FC = () => {
     });
   };
 
+  useEffect(() => {
+    if (directTouch || !cheatOpen) return;
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') {
+        ev.stopPropagation();
+        setCheatOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown, true);
+    return () => document.removeEventListener('keydown', onKeyDown, true);
+  }, [directTouch, cheatOpen]);
+
   // ==================== Active Game HUD View ====================
   if (activeGame) {
     return (
@@ -652,119 +665,127 @@ export const App: React.FC = () => {
         )}
 
         {/* RPG Maker Live Cheat Sheet */}
-        {!directTouch && cheatOpen && (
-          <div className="absolute top-[54px] right-3 z-30 w-[min(92vw,340px)] max-h-[75dvh] overflow-y-auto rounded-2xl bg-slate-950/92 backdrop-blur-md border border-amber-400/40 p-4 space-y-3 shadow-2xl">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-amber-300">실시간 게임 치트</span>
-              <div className="flex items-center gap-1">
+        {!directTouch &&
+          cheatOpen &&
+          typeof document !== 'undefined' &&
+          createPortal(
+            <div
+              role="dialog"
+              aria-label="실시간 게임 치트"
+              className="fixed top-[54px] right-3 z-[160] w-[min(92vw,340px)] max-h-[min(75dvh,calc(100dvh-66px))] overflow-y-auto select-none text-white rounded-2xl bg-slate-950/92 backdrop-blur-md border border-amber-400/40 p-4 space-y-3 shadow-2xl"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-amber-300">실시간 게임 치트</span>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void window.rona?.games.sendSessionCommand({
+                        type: 'kora-rpg-cheat-req',
+                        op: 'snapshot',
+                      })
+                    }
+                    className="h-7 px-2 rounded-lg bg-white/10 text-xs"
+                  >
+                    새로고침
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCheatOpen(false)}
+                    className="h-7 w-7 rounded-lg hover:bg-white/10 flex items-center justify-center"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <input
+                  type="number"
+                  value={goldDraft}
+                  onChange={(e) => setGoldDraft(e.target.value)}
+                  placeholder="소지금"
+                  className="flex-1 min-w-0 h-9 rounded-xl bg-white/10 border border-white/15 px-3 text-xs"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    void window.rona?.games.sendSessionCommand({
+                      type: 'kora-rpg-cheat-req',
+                      op: 'setGold',
+                      value: Number(goldDraft) || 0,
+                    });
+                  }}
+                  className="h-9 px-3 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold"
+                >
+                  골드 적용
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() =>
                     void window.rona?.games.sendSessionCommand({
                       type: 'kora-rpg-cheat-req',
-                      op: 'snapshot',
+                      op: 'healAll',
                     })
                   }
-                  className="h-7 px-2 rounded-lg bg-white/10 text-[11px]"
+                  className="h-9 rounded-xl bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 text-xs font-semibold"
                 >
-                  새로고침
+                  파티 전체 회복
                 </button>
                 <button
                   type="button"
-                  onClick={() => setCheatOpen(false)}
-                  className="h-7 w-7 rounded-lg hover:bg-white/10 flex items-center justify-center"
+                  onClick={() =>
+                    void window.rona?.games.sendSessionCommand({
+                      type: 'kora-rpg-cheat-req',
+                      op: 'toggleNoClip',
+                    })
+                  }
+                  className="h-9 rounded-xl bg-sky-500/25 border border-sky-400/35 text-sky-200 text-xs font-semibold"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  벽 통과 토글 {cheatSnap?.noClip ? '(ON)' : ''}
                 </button>
               </div>
-            </div>
 
-            <div className="flex items-center gap-2">
-              <input
-                type="number"
-                value={goldDraft}
-                onChange={(e) => setGoldDraft(e.target.value)}
-                placeholder="소지금"
-                className="flex-1 min-w-0 h-9 rounded-xl bg-white/10 border border-white/15 px-3 text-xs"
-              />
-              <button
-                type="button"
-                onClick={() => {
-                  void window.rona?.games.sendSessionCommand({
-                    type: 'kora-rpg-cheat-req',
-                    op: 'setGold',
-                    value: Number(goldDraft) || 0,
-                  });
-                }}
-                className="h-9 px-3 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold"
-              >
-                골드 적용
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  void window.rona?.games.sendSessionCommand({
-                    type: 'kora-rpg-cheat-req',
-                    op: 'healAll',
-                  })
-                }
-                className="h-9 rounded-xl bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 text-xs font-semibold"
-              >
-                파티 전체 회복
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  void window.rona?.games.sendSessionCommand({
-                    type: 'kora-rpg-cheat-req',
-                    op: 'toggleNoClip',
-                  })
-                }
-                className="h-9 rounded-xl bg-sky-500/25 border border-sky-400/35 text-sky-200 text-xs font-semibold"
-              >
-                벽 통과 토글 {cheatSnap?.noClip ? '(ON)' : ''}
-              </button>
-            </div>
-
-            {cheatSnap?.actors && cheatSnap.actors.length > 0 && (
-              <div className="space-y-1.5 pt-1 border-t border-white/10">
-                <p className="text-[11px] text-slate-400 font-semibold">파티 캐릭터</p>
-                {cheatSnap.actors.map((a) => (
-                  <div
-                    key={a.id}
-                    className="rounded-xl bg-white/5 px-2.5 py-2 flex items-center justify-between text-xs"
-                  >
-                    <div>
-                      <div className="font-semibold">
-                        {a.name} <span className="text-amber-300">Lv.{a.level}</span>
-                      </div>
-                      <div className="text-[10.5px] text-slate-400">
-                        HP {a.hp}/{a.mhp} · MP {a.mp}/{a.mmp}
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        void window.rona?.games.sendSessionCommand({
-                          type: 'kora-rpg-cheat-req',
-                          op: 'setActorLevel',
-                          actorId: a.id,
-                          level: Math.min(99, (a.level || 1) + 5),
-                        })
-                      }
-                      className="h-7 px-2.5 rounded-lg bg-amber-500/25 text-amber-200 text-[11px] font-semibold"
+              {cheatSnap?.actors && cheatSnap.actors.length > 0 && (
+                <div className="space-y-1.5 pt-1 border-t border-white/10">
+                  <p className="text-xs text-slate-400 font-semibold">파티 캐릭터</p>
+                  {cheatSnap.actors.map((a) => (
+                    <div
+                      key={a.id}
+                      className="rounded-xl bg-white/5 px-2.5 py-2 flex items-center justify-between text-xs"
                     >
-                      Lv +5
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
+                      <div>
+                        <div className="font-semibold">
+                          {a.name} <span className="text-amber-300">Lv.{a.level}</span>
+                        </div>
+                        <div className="text-xs text-slate-400">
+                          HP {a.hp}/{a.mhp} · MP {a.mp}/{a.mmp}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          void window.rona?.games.sendSessionCommand({
+                            type: 'kora-rpg-cheat-req',
+                            op: 'setActorLevel',
+                            actorId: a.id,
+                            level: Math.min(99, (a.level || 1) + 5),
+                          })
+                        }
+                        className="h-7 px-2.5 rounded-lg bg-amber-500/25 text-amber-200 text-xs font-semibold"
+                      >
+                        Lv +5
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>,
+            document.body
+          )}
 
         {/* Virtual Gamepad Overlay */}
         {!directTouch && showPad && (
